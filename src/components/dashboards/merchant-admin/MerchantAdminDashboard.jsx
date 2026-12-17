@@ -1,6 +1,6 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { useAuth } from '../../../context/AuthContext';
-import { useNavigate, useParams, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { MerchantProvider, useMerchant } from './MerchantContext';
 const Overview = lazy(() => import('./Overview'));
 const Analytics = lazy(() => import('./Analytics'));
@@ -46,8 +46,7 @@ const MerchantDashboardContent = () => {
     openCart,
     closeCart,
     toggleSidebar,
-    getCartItemCount,
-    quickActions
+    getCartItemCount
   } = useMerchant();
 
   useEffect(() => {

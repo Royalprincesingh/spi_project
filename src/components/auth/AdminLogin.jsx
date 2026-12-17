@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const AdminLogin = () => {
@@ -10,23 +10,7 @@ const AdminLogin = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    // Check if user is already logged in
-    const currentUser = JSON.parse(localStorage.getItem('currentAdmin') || 'null');
-    if (currentUser) {
-      redirectToDashboard(currentUser.role);
-    }
-  }, [navigate]);
-
-  const handleInputChange = (e) => {
-    setCredentials({
-      ...credentials,
-      [e.target.name]: e.target.value
-    });
-    setError(''); // Clear error when user types
-  };
-
-  const redirectToDashboard = (role) => {
+  const redirectToDashboard = useCallback((role) => {
     switch (role) {
       case 'Super Admin':
         navigate('/super-admin');
@@ -43,6 +27,22 @@ const AdminLogin = () => {
       default:
         navigate('/admin-dashboard');
     }
+  }, [navigate]);
+
+  useEffect(() => {
+    // Check if user is already logged in
+    const currentUser = JSON.parse(localStorage.getItem('currentAdmin') || 'null');
+    if (currentUser) {
+      redirectToDashboard(currentUser.role);
+    }
+  }, [navigate, redirectToDashboard]);
+
+  const handleInputChange = (e) => {
+    setCredentials({
+      ...credentials,
+      [e.target.name]: e.target.value
+    });
+    setError(''); // Clear error when user types
   };
 
   const handleLogin = async (e) => {
@@ -106,11 +106,6 @@ const AdminLogin = () => {
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleLogout = () => {
-    localStorage.removeItem('currentAdmin');
-    navigate('/admin-login');
   };
 
   return (

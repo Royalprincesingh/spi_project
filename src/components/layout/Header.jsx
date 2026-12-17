@@ -127,7 +127,7 @@ const Header = () => {
     <header style={{ background: '#fff', borderBottom: '1px solid #eee', width: '100%', padding: '0 40px' }}>
       <nav style={{ width: '100%', background: '#fff', padding: '40px 0', position: 'relative' }}>
         <div className="d-flex justify-content-between align-items-center" style={{ width: '100%' }}>
-          {currentNavItems.map((item, idx) =>
+          {currentNavItems.map((item) =>
             item.isLogo ? (
               <div key="logo" className="d-flex flex-column align-items-center justify-content-end" style={{ minWidth: 100 }}>
                 <img src="/agri-logo.png" alt="AgriTrade" style={{ width: 110, marginBottom: 4 }} />

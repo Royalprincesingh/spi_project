@@ -144,19 +144,20 @@ const SuperAdminDashboard = () => {
     setProfileAvatar(user?.avatar || '');
   }, [user]);
 
+  // Load existing admin users from localStorage
+  // (defined at component scope so the "Create Default Admins" button can refresh the list too)
+  const loadExistingAdmins = () => {
+    const storedAdmins = JSON.parse(localStorage.getItem('adminUsers') || '[]');
+    if (storedAdmins.length > 0) {
+      setAdmins(storedAdmins);
+    }
+  };
+
   // Load notifications and verification requests
   useEffect(() => {
     const loadNotifications = () => {
       const adminNotifications = JSON.parse(localStorage.getItem('adminNotifications') || '[]');
       setNotifications(adminNotifications);
-    };
-
-    // Load existing admin users from localStorage
-    const loadExistingAdmins = () => {
-      const storedAdmins = JSON.parse(localStorage.getItem('adminUsers') || '[]');
-      if (storedAdmins.length > 0) {
-        setAdmins(storedAdmins);
-      }
     };
 
     // Ensure tanmay pss softpro account exists in localStorage
@@ -523,7 +524,6 @@ const SuperAdminDashboard = () => {
     });
     
     // Add notification for farmer
-    const farmer = farmers.find(f => f.id === id);
     const farmerNotifications = JSON.parse(localStorage.getItem('farmerNotifications') || '[]');
     const notification = {
       id: Date.now(),
@@ -567,7 +567,6 @@ const SuperAdminDashboard = () => {
     });
     
     // Add notification for farmer
-    const farmer = farmers.find(f => f.id === id);
     const farmerNotifications = JSON.parse(localStorage.getItem('farmerNotifications') || '[]');
     const notification = {
       id: Date.now(),

@@ -64,34 +64,6 @@ const MyOrders = () => {
     ? orders 
     : orders.filter(order => order.status.toLowerCase() === statusFilter.toLowerCase());
 
-  const getStatusBadgeClass = (status) => {
-    switch (status.toLowerCase()) {
-      case 'completed':
-        return 'bg-success-subtle text-success';
-      case 'pending':
-        return 'bg-warning-subtle text-warning';
-      case 'in transit':
-        return 'bg-info-subtle text-info';
-      case 'cancelled':
-        return 'bg-danger-subtle text-danger';
-      default:
-        return 'bg-secondary-subtle text-secondary';
-    }
-  };
-
-  const getPaymentBadgeClass = (status) => {
-    switch (status.toLowerCase()) {
-      case 'paid':
-        return 'bg-success-subtle text-success';
-      case 'pending':
-        return 'bg-warning-subtle text-warning';
-      case 'refunded':
-        return 'bg-info-subtle text-info';
-      default:
-        return 'bg-secondary-subtle text-secondary';
-    }
-  };
-
   return (
     <div>
       {/* Orders Header */}
@@ -154,8 +126,19 @@ const MyOrders = () => {
 
       {/* Order Details Table */}
       <div className="card border-0 shadow-sm" style={{borderRadius: '12px'}}>
-        <div className="card-header bg-white border-bottom-0 p-4">
+        <div className="card-header bg-white border-bottom-0 p-4 d-flex justify-content-between align-items-center">
           <h5 className="mb-0 fw-bold">Order Details</h5>
+          <select
+            className="form-select form-select-sm w-auto"
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            style={{ borderRadius: '8px' }}
+            aria-label="Filter orders by status"
+          >
+            {statusOptions.map(option => (
+              <option key={option.value} value={option.value}>{option.label}</option>
+            ))}
+          </select>
         </div>
         <div className="card-body p-0">
           <div className="table-responsive">

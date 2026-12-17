@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 
 const Notification = ({ notifications, onMarkAsRead, onDelete }) => {
   const [isOpen, setIsOpen] = useState(false);
